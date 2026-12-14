@@ -1,0 +1,23 @@
+홈페이지에서 
+1. style.css파일을 다른 폴더에서 읽어오려면 맨 앞줄에 {% load static %} 추가해야 함
+
+
+2. 홈페지이에 로고와 타이틀을 넣고, 메뉴를 가로배열을 하려면 (로고,페이지명         메뉴)
+title부분의 class 또는 id 명칭을 보고 css에서 같은 이름을 보고 
+display:flex;  로 작성해야 함.
+특히, 태그가 어디까지 적용되는 지 봐야 함
+
+3.로고와 타이틀 부분과 메뉴 간의 박스 높이가 다를 지라도 가운데를 맞추려면 
+align-items : center; (flex-start는 박스 윗줄을 맞춤, flex-end: 박스 밑줄을 맞춤)
+로고와 타이틀 부분과 메뉴 간의 배열은 justify-content 로 하며,
+justify-content : flex-start(왼쪽부터 배치), flex-end 오른쪽부터 배치, center 가운데 배치, 
+space-between 처음과 끝을 양쪽에 놓고 요소 사이의 간격을 균분, space-around 요소마다 좌우여백 균분
+space-evenly 양끝을 포함한 모든 간격이 균분
+
+
+
+
+<html lang="ko"> -> 한글문자로 인코딩
+
+3.홈페이지에 style.css파일을 적용하려면 index.html의 head 마지막 부분에 
+<link rel='stylesheet' href = "{% static 'css/style.css' %}">을 추가해야 함

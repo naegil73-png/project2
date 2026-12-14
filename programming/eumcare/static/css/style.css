@@ -1,0 +1,1725 @@
+/* ==================================================
+   01. 기본 색상 및 공통 변수
+================================================== */
+
+:root {
+
+    --primary: #0759b5;
+    --navy: #123456;
+    --blue: #2478c5;
+    --light-blue: #eaf4ff;
+
+    --background: #f4f7fb;
+    --white: #ffffff;
+
+    --text: #24374b;
+    --muted: #718096;
+    --border: #dce5ef;
+
+    --shadow: 0 4px 16px rgba(25, 60, 100, 0.08);
+
+}
+
+
+/* ==================================================
+   02. 전체 페이지 기본 설정
+================================================== */
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    margin: 0;
+
+    padding: 0;
+
+    font-family: "Pretendard", "Noto Sans KR",
+                 "Malgun Gothic", sans-serif;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    color: var(--text);
+
+    background: var(--background);
+
+    word-break: keep-all;
+
+}
+
+
+h1,
+h2,
+h3,
+p {
+
+    margin: 0;
+
+}
+
+
+a {
+
+    color: inherit;
+
+    text-decoration: none;
+
+}
+
+
+button,
+input,
+select {
+
+    font-family: inherit;
+
+    font-size: inherit;
+
+}
+
+
+button {
+
+    cursor: pointer;
+
+}
+
+
+img {
+
+    max-width: 100%;
+
+}
+
+
+.container {
+
+    width: 100%;
+
+    max-width: 1600px;
+
+    margin: 0 auto;
+
+    padding: 0 24px;
+
+}
+
+
+/* ==================================================
+   03. 상단 헤더
+================================================== */
+
+.header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+    min-height: 80px;
+
+    padding: 15px 40px;
+
+    background: var(--white);
+
+    border-bottom: 1px solid var(--border);
+
+}
+
+
+.header .container {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+
+}
+
+
+/* 로고 */
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--primary);
+
+    font-size: 26px;
+
+    font-weight: 800;
+
+    white-space: nowrap;
+
+}
+
+
+.logo img {
+
+    width: 45px;
+
+    height: 45px;
+
+    object-fit: contain;
+
+}
+
+
+.logo small {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+}
+
+
+/* ==================================================
+   04. 상단 메뉴
+================================================== */
+
+nav {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 32px;
+
+}
+
+
+nav ul {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 32px;
+
+    margin: 0;
+
+    padding: 0;
+
+    list-style: none;
+
+}
+
+
+nav a {
+
+    display: inline-block;
+
+    padding: 10px 0;
+
+    color: var(--navy);
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+}
+
+
+nav a:hover,
+
+nav a.active {
+
+    color: var(--primary);
+
+    border-bottom: 3px solid var(--primary);
+
+}
+
+
+.header-right,
+
+.header-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    white-space: nowrap;
+
+}
+
+
+/* ==================================================
+   05. 홈페이지 메인 소개 영역
+
+   왼쪽 : 소개문 및 노인 부부 사진
+   오른쪽 : 전국 복합위험 지도
+================================================== */
+
+.hero {
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 2fr)
+                           minmax(0, 1fr);
+
+    align-items: stretch;
+
+    gap: 24px;
+
+    width: 100%;
+
+    padding: 28px 30px;
+
+    background: linear-gradient(
+        110deg,
+        #d5e9fa,
+        #eaf5fd
+    );
+
+}
+
+
+/* hero 내부에 container가 있는 경우 */
+
+.hero > .container {
+
+    grid-column: 1 / -1;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 2fr)
+                           minmax(0, 1fr);
+
+    align-items: stretch;
+
+    gap: 24px;
+
+}
+
+
+/* ==================================================
+   06. 노인 부부 사진 및 소개문
+================================================== */
+
+.hero-photo {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 350px;
+
+    height: 380px;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    /* 노인 부부 사진 */
+
+    background-image: url("../img/hero.webp");
+
+    background-repeat: no-repeat;
+
+    background-position: center right;
+
+    background-size: cover;
+
+}
+
+
+/* 사진을 img 태그로 사용한 경우 */
+
+.hero-photo > img {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center right;
+
+}
+
+
+/* 소개문 영역 */
+
+.intro {
+
+    position: relative;
+
+    z-index: 1;
+
+    width: 100%;
+
+    max-width: 570px;
+
+    min-width: 0;
+
+    padding: 10px 0;
+
+    flex-shrink: 0;
+
+}
+
+
+/* 사진 위에 소개문이 있는 경우 */
+
+.hero-photo .intro {
+
+    width: 100%;
+
+    max-width: 570px;
+
+}
+
+
+/* 소개문 상단 영문 제목 */
+
+.eyebrow {
+
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--primary);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* 메인 제목 */
+
+.intro h1 {
+
+    margin: 0 0 18px 0;
+
+    color: var(--navy);
+
+    font-size: clamp(28px, 2.5vw, 44px);
+
+    font-weight: 800;
+
+    line-height: 1.35;
+
+    letter-spacing: -1.5px;
+
+    word-break: keep-all;
+
+    overflow-wrap: normal;
+
+}
+
+
+/* 제목 강조 부분 */
+
+.intro h1 span,
+
+.intro h1 strong {
+
+    color: var(--primary);
+
+}
+
+
+/* 홈페이지 소개 문구 */
+
+.intro p {
+
+    margin-bottom: 22px;
+
+    color: #38536e;
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    word-break: keep-all;
+
+}
+
+
+/* ==================================================
+   07. 메인 바로가기 버튼
+================================================== */
+
+.actions {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 18px;
+
+}
+
+
+.button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 11px 20px;
+
+    color: var(--white);
+
+    background: var(--primary);
+
+    border: 1px solid var(--primary);
+
+    border-radius: 30px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+    transition: background 0.2s;
+
+}
+
+
+.button:hover {
+
+    background: #06478e;
+
+}
+
+
+.button.secondary {
+
+    color: var(--primary);
+
+    background: var(--white);
+
+    border: 1px solid #b8cde2;
+
+}
+
+
+.button.secondary:hover {
+
+    background: #eaf4ff;
+
+}
+
+
+/* ==================================================
+   08. 전국 고령자 복합위험 지도
+================================================== */
+
+.map-panel {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: stretch;
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 350px;
+
+    height: 380px;
+
+    padding: 18px;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border: 1px solid var(--border);
+
+    border-radius: 15px;
+
+    box-shadow: var(--shadow);
+
+    overflow: hidden;
+
+}
+
+
+/* 지도 제목 */
+
+.map-panel h2 {
+
+    margin: 0 0 12px 0;
+
+    color: var(--navy);
+
+    font-size: 19px;
+
+    font-weight: 700;
+
+}
+
+
+/* 지도 이미지 */
+
+.map-panel img,
+
+.risk-map {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    max-height: 290px;
+
+    min-height: 0;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    margin: auto 0;
+
+    border-radius: 8px;
+
+}
+
+
+/* 지도 하단 안내 영역 */
+
+.map-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    width: 100%;
+
+    margin-top: 12px;
+
+    padding-top: 10px;
+
+    border-top: 1px solid var(--border);
+
+}
+
+
+/* 지도 하단 안내문 */
+
+.map-note,
+
+.map-panel .note {
+
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+}
+
+
+/* 지도 상세보기 링크 */
+
+.map-panel a,
+
+.map-detail {
+
+    display: inline-block;
+
+    margin-left: auto;
+
+    color: var(--primary);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    text-align: right;
+
+    white-space: nowrap;
+
+}
+
+
+.map-panel a:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* ==================================================
+   09. 지역 및 연도 선택 영역
+================================================== */
+
+.filters {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin: 20px 30px;
+
+    padding: 16px 20px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+
+}
+
+
+.filters label {
+
+    color: var(--navy);
+
+    font-weight: 700;
+
+    font-size: 14px;
+
+}
+
+
+.filters select,
+
+.filters input {
+
+    min-width: 130px;
+
+    min-height: 40px;
+
+    padding: 8px 12px;
+
+    color: var(--text);
+
+    background: var(--white);
+
+    border: 1px solid #ccd9e7;
+
+    border-radius: 6px;
+
+    outline: none;
+
+}
+
+
+.filters select:focus,
+
+.filters input:focus {
+
+    border-color: var(--primary);
+
+}
+
+
+#regionLabel {
+
+    color: var(--primary);
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+}
+
+
+/* ==================================================
+   10. 메인 통계 대시보드
+================================================== */
+
+.dashboard {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 20px;
+
+    padding: 0 30px 30px;
+
+}
+
+
+/* ==================================================
+   11. 공통 통계 카드
+================================================== */
+
+.panel {
+
+    min-width: 0;
+
+    padding: 20px;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+
+}
+
+
+.panel h2 {
+
+    margin-bottom: 15px;
+
+    color: var(--navy);
+
+    font-size: 19px;
+
+    font-weight: 700;
+
+}
+
+
+.panel h3 {
+
+    margin-bottom: 10px;
+
+    color: var(--navy);
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+}
+
+
+.panel-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.content {
+
+    min-width: 0;
+
+    padding: 5px 0;
+
+}
+
+
+/* ==================================================
+   12. 주요 통계 지표
+================================================== */
+
+.kpis {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+
+}
+
+
+.kpi {
+
+    min-width: 0;
+
+    padding: 15px;
+
+    background: #f5f9fe;
+
+    border: 1px solid #e0eaf5;
+
+    border-radius: 10px;
+
+}
+
+
+.kpi h3 {
+
+    margin-bottom: 8px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+}
+
+
+.kpi strong,
+
+.kpi .value {
+
+    display: block;
+
+    margin: 5px 0;
+
+    color: var(--primary);
+
+    font-size: 26px;
+
+    font-weight: 800;
+
+    line-height: 1.4;
+
+}
+
+
+.kpi small {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+}
+
+
+.symbol {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 40px;
+
+    height: 40px;
+
+    margin-bottom: 8px;
+
+    color: var(--primary);
+
+    background: #e5f0fc;
+
+    border-radius: 10px;
+
+    font-size: 21px;
+
+}
+
+
+/* ==================================================
+   13. 복합위험 및 정책 통계
+================================================== */
+
+.rows {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+
+.line {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #edf1f6;
+
+}
+
+
+.line:last-child {
+
+    border-bottom: none;
+
+}
+
+
+.line strong {
+
+    color: var(--primary);
+
+    font-weight: 700;
+
+}
+
+
+#riskcards {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+}
+
+
+.risk-card {
+
+    padding: 15px;
+
+    background: #f5f9fd;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+}
+
+
+/* 위험등급별 색상 */
+
+.risk-high {
+
+    color: #dc3545;
+
+}
+
+
+.risk-danger {
+
+    color: #ef8a36;
+
+}
+
+
+.risk-warning {
+
+    color: #c59a21;
+
+}
+
+
+.risk-normal {
+
+    color: #2478c5;
+
+}
+
+
+/* ==================================================
+   14. 통계 그래프
+================================================== */
+
+.trend {
+
+    width: 100%;
+
+    min-height: 180px;
+
+    padding: 10px 0;
+
+}
+
+
+.trend svg,
+
+#trend svg {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    overflow: visible;
+
+}
+
+
+.chart-grid {
+
+    stroke: #dce5ef;
+
+    stroke-width: 1;
+
+}
+
+
+.chart-line {
+
+    fill: none;
+
+    stroke: var(--primary);
+
+    stroke-width: 3;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+}
+
+
+.chart-national {
+
+    fill: none;
+
+    stroke: #a0aec0;
+
+    stroke-width: 2;
+
+    stroke-dasharray: 5 4;
+
+}
+
+
+.chart-point {
+
+    fill: var(--primary);
+
+    stroke: var(--white);
+
+    stroke-width: 2;
+
+}
+
+
+.chart-label {
+
+    fill: var(--muted);
+
+    font-size: 12px;
+
+}
+
+
+/* ==================================================
+   15. 복지사업 및 주요 서비스 바로가기
+================================================== */
+
+.shortcuts {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 15px;
+
+    padding: 0 30px 30px;
+
+}
+
+
+.shortcuts a,
+
+.shortcut {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 110px;
+
+    padding: 18px;
+
+    color: var(--navy);
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+
+    text-align: center;
+
+    transition: background 0.2s;
+
+}
+
+
+.shortcuts a:hover,
+
+.shortcut:hover {
+
+    background: #eaf4ff;
+
+    border-color: var(--primary);
+
+}
+
+
+/* ==================================================
+   16. 상세보기 및 안내문
+================================================== */
+
+.more {
+
+    display: block;
+
+    margin-top: 15px;
+
+    color: var(--primary);
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    text-align: right;
+
+}
+
+
+.more:hover {
+
+    text-decoration: underline;
+
+}
+
+
+.note {
+
+    margin-top: 10px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+}
+
+
+/* ==================================================
+   17. 일반 표 디자인
+================================================== */
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 14px;
+
+}
+
+
+th,
+
+td {
+
+    padding: 12px 10px;
+
+    border-bottom: 1px solid var(--border);
+
+    text-align: center;
+
+}
+
+
+th {
+
+    color: var(--navy);
+
+    background: #eef4fb;
+
+    font-weight: 700;
+
+}
+
+
+tbody tr:hover {
+
+    background: #f5f9fd;
+
+}
+
+
+/* ==================================================
+   18. 홈페이지 하단 Footer
+================================================== */
+
+footer {
+
+    padding: 25px 30px;
+
+    color: #718096;
+
+    background: #ffffff;
+
+    border-top: 1px solid var(--border);
+
+    font-size: 13px;
+
+}
+
+
+footer a {
+
+    color: var(--navy);
+
+}
+
+
+footer p {
+
+    margin: 5px 0;
+
+}
+
+
+/* ==================================================
+   19. 반응형 화면 : 1200px 이하
+================================================== */
+
+@media screen and (max-width: 1200px) {
+
+    .header {
+
+        padding: 15px 24px;
+
+    }
+
+
+    nav,
+
+    nav ul {
+
+        gap: 18px;
+
+    }
+
+
+    nav a {
+
+        font-size: 14px;
+
+    }
+
+
+    .hero {
+
+        grid-template-columns: minmax(0, 1.7fr)
+                               minmax(0, 1fr);
+
+        padding: 20px;
+
+        gap: 18px;
+
+    }
+
+
+    .hero > .container {
+
+        grid-template-columns: minmax(0, 1.7fr)
+                               minmax(0, 1fr);
+
+    }
+
+
+    .hero-photo {
+
+        padding: 20px;
+
+    }
+
+
+    .intro {
+
+        max-width: 450px;
+
+    }
+
+
+    .intro h1 {
+
+        font-size: 32px;
+
+    }
+
+
+    .intro p {
+
+        font-size: 14px;
+
+    }
+
+
+    .button {
+
+        padding: 10px 14px;
+
+        font-size: 13px;
+
+    }
+
+
+    .dashboard {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        padding: 0 20px 20px;
+
+    }
+
+}
+
+
+/* ==================================================
+   20. 반응형 화면 : 900px 이하
+================================================== */
+
+@media screen and (max-width: 900px) {
+
+    .header {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+    }
+
+
+    .header .container {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+    }
+
+
+    nav,
+
+    nav ul {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 15px;
+
+    }
+
+
+    .hero,
+
+    .hero > .container {
+
+        grid-template-columns: minmax(0, 1fr);
+
+    }
+
+
+    .hero-photo {
+
+        height: 350px;
+
+    }
+
+
+    .map-panel {
+
+        height: auto;
+
+        min-height: 300px;
+
+    }
+
+
+    .map-panel img {
+
+        max-height: 300px;
+
+    }
+
+
+    .dashboard {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+
+    .shortcuts {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* ==================================================
+   21. 반응형 화면 : 600px 이하
+================================================== */
+
+@media screen and (max-width: 600px) {
+
+    .container {
+
+        padding: 0 12px;
+
+    }
+
+
+    .header {
+
+        padding: 12px;
+
+        gap: 12px;
+
+    }
+
+
+    .logo {
+
+        font-size: 22px;
+
+    }
+
+
+    nav,
+
+    nav ul {
+
+        gap: 12px;
+
+    }
+
+
+    nav a {
+
+        font-size: 13px;
+
+    }
+
+
+    .hero {
+
+        padding: 12px;
+
+        gap: 15px;
+
+    }
+
+
+    .hero-photo {
+
+        min-height: 320px;
+
+        height: auto;
+
+        padding: 20px;
+
+        background-position: 65% center;
+
+    }
+
+
+    .intro,
+
+    .hero-photo .intro {
+
+        max-width: 100%;
+
+    }
+
+
+    .intro h1 {
+
+        font-size: 26px;
+
+        line-height: 1.4;
+
+    }
+
+
+    .intro p {
+
+        font-size: 13px;
+
+    }
+
+
+    .actions {
+
+        gap: 6px;
+
+    }
+
+
+    .button {
+
+        padding: 8px 12px;
+
+        font-size: 12px;
+
+    }
+
+
+    .map-panel {
+
+        min-height: 0;
+
+        height: auto;
+
+        padding: 12px;
+
+    }
+
+
+    .map-footer {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+
+    .filters {
+
+        margin: 12px;
+
+        padding: 12px;
+
+    }
+
+
+    .filters select {
+
+        flex: 1;
+
+        min-width: 100px;
+
+    }
+
+
+    .dashboard {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        padding: 0 12px 15px;
+
+    }
+
+
+    .panel {
+
+        padding: 15px;
+
+    }
+
+
+    .kpi strong {
+
+        font-size: 22px;
+
+    }
+
+
+    .shortcuts {
+
+        padding: 0 12px 15px;
+
+        gap: 10px;
+
+    }
+
+
+    footer {
+
+        padding: 20px 15px;
+
+    }
+
+}
